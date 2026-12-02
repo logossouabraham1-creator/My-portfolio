@@ -1,0 +1,22 @@
+The ATM 
+Goal: Withdraw money
+
+Get the card and check if it is properly inserted,by checking the presence of the smart card chip
+if the chip is not present,stop and display a message saying "Insert the card properly" and return the card 
+if the chip is present,then continue to reading the chip in the card 
+verify the card's information about it's expiration date and also card usage regarding ban
+If the card has expired,or has been blocked,then stop and display a message saying "Card cannot be used" and return the card 
+if not then proceed to the next process
+Next is Pin verification where the user has three allowed attempts to try entering the pin
+Then request the pin for the inserted card 
+if the pin entered does not corresponds with the actual account pin then display a "Incorrect pin" message and subtract one from the attempts allowed
+continue requesting until the user enters the correct pin after which proceed to the next process
+Or until the allowed attempts is less than one,after that display a "Pin locked" message and stop the process and return card
+For the next process display a "1.Withdraw" option and also a "0.Exit"
+The user should be allowed only two invalid option attempts 
+Then,request the option to be chosen with a message "Option: "
+If the selected option is not option 1 or option 0 then subtract one from the invalid attempts
+continue this until the option is 1 or 0
+Or the invalid attempts is less than 1 after which display a message "Too many invalid attempts" then stop the process amd return the card
+if the chosen option is 0,then stop the process with the message "Thank you,bye"
+if the chosen option is 1 then proceed to the next stage
