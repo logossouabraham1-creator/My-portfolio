@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Logossou Abraham - Aspiring Python Web Developer, programmer and technology enthusiast. Explore my skills and projects.">
+    <meta name="author" content="Logossou Abraham">
+    <title>Logossou Abraham | Python Web Developer</title>
+
+    <style>
+        /* GLOBAL STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #172554;
+            --primary-light: #dbeafe;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+            padding-left: 25px;
+            padding-right: 25px;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1150px;
+            min-height: 75px;
+            margin: auto;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: var(--primary);
+            font-size: 29px;
+            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: -2px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary-dark);
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            gap: 65px;
+            padding-top: 70px;
+            padding-bottom: 70px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .greeting {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            color: var(--primary-dark);
+            font-size: clamp(38px, 5vw, 55px);
+            line-height: 1.15;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            color: var(--primary);
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            max-width: 530px;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 23px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-light);
+        }
+
+        /* PROFILE IMAGE */
+        .hero-image {
+            flex: 0 0 320px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-photo {
+            display: block;
+            width: 300px;
+            height: 350px;
+            object-fit: cover;
+            object-position: center;
+            border: 6px solid white;
+            border-radius: 22px;
+            box-shadow: 0 15px 40px rgba(37, 99, 235, 0.14);
+        }
+
+        /* GENERAL SECTIONS */
+        .section {
+            padding-top: 75px;
+            padding-bottom: 75px;
+        }
+
+        .section-heading {
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            color: var(--primary-dark);
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+        }
+
+        /* ABOUT */
+        #about {
+            background: var(--surface);
+        }
+
+        .about-content {
+            max-width: 850px;
+        }
+
+        .about-content > p {
+            color: var(--muted);
+        }
+
+        .education {
+            margin-top: 30px;
+            padding: 22px;
+            background: var(--background);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+        }
+
+        .education h3 {
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .education p {
+            color: var(--muted);
+        }
+
+        /* SKILLS */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            padding: 24px 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .skill-card h3 {
+            color: var(--primary);
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* PROJECTS */
+        #projects {
+            background: #eff6ff;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            padding: 25px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.1);
+        }
+
+        .project-status {
+            align-self: flex-start;
+            padding: 5px 12px;
+            margin-bottom: 15px;
+            border-radius: 20px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .project-status.ongoing {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .project-card h3 {
+            color: var(--primary-dark);
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        .project-card .project-role {
+            color: var(--text);
+        }
+
+        .technologies {
+            background: var(--background);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .project-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: auto;
+            padding-top: 20px;
+        }
+
+        .project-link {
+            display: inline-block;
+            padding: 9px 13px;
+            border: 1px solid var(--primary);
+            border-radius: 7px;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .project-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* PROFESSIONAL DEVELOPMENT */
+        .training-card {
+            background: var(--surface);
+            padding: 30px;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .training-card h3 {
+            color: var(--primary-dark);
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .training-card p {
+            color: var(--muted);
+        }
+
+        /* CONTACT */
+        #contact {
+            background: var(--surface);
+            text-align: center;
+        }
+
+        #contact .section-heading {
+            max-width: 650px;
+            margin: 0 auto 25px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact-links a {
+            display: inline-block;
+            padding: 13px 24px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 25px;
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        /* TABLET */
+        @media (max-width: 900px) {
+            .hero {
+                gap: 30px;
+            }
+
+            .hero-image {
+                flex-basis: 270px;
+            }
+
+            .profile-photo {
+                width: 260px;
+                height: 320px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* MOBILE */
+        @media (max-width: 650px) {
+            .navbar {
+                min-height: 65px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                right: 0;
+                padding: 20px 25px;
+                background: var(--surface);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 45px;
+                padding-bottom: 55px;
+                gap: 30px;
+            }
+
+            .hero-image {
+                flex: auto;
+            }
+
+            .profile-photo {
+                width: 230px;
+                height: 270px;
+            }
+
+            .hero h1 {
+                font-size: 37px;
+            }
+
+            .hero h2 {
+                font-size: 21px;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .section {
+                padding-top: 55px;
+                padding-bottom: 55px;
+            }
+
+            .section-heading h2 {
+                font-size: 28px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-links a {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* SMALL PHONES */
+        @media (max-width: 380px) {
+            .container {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header id="home">
+        <nav class="navbar">
+            <a href="#home" class="logo">LA.</a>
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="nav-links"
+                type="button"
+            >
+                ☰
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#training">Development</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero container">
+            <div class="hero-text">
+                <p class="greeting">HELLO, I'M</p>
+                <h1>Logossou Abraham</h1>
+                <h2>Aspiring Python Web Developer</h2>
+
+                <p class="hero-description">
+                    I build digital experiences, explore technology
+                    and develop practical solutions through programming.
+                    I am passionate about learning and turning ideas
+                    into useful digital products.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        Explore My Projects
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        Contact Me
+                    </a>
+                </div>
+            </div>
+
+            <!-- PROFILE PHOTO: Keep profile.jpg in the same folder as index.html -->
+            <div class="hero-image">
+                <img
+                    src="profile.jpg"
+                    alt="Logossou Abraham - Profile Photo"
+                    class="profile-photo"
+                    width="300"
+                    height="350"
+                >
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>About Me</h2>
+                    <p>Get to know me and my background.</p>
+                </div>
+
+                <div class="about-content">
+                    <p>
+                        I am Logossou Abraham, an aspiring Python Web
+                        Developer with practical experience in WordPress
+                        web development, graphic design using Canva,
+                        and social media management.
+                        I have participated in collaborative software
+                        development projects and independently developed
+                        WordWorld 3D.
+
+                        I am passionate about technology, continuous
+                        learning, and building digital solutions that
+                        solve real-world problems.
+                    </p>
+
+                    <div class="education">
+                        <h3>Education</h3>
+                        <p>Secondary School Graduate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>My Skills</h2>
+                    <p>Technologies and professional skills I have developed.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <h3>Python</h3>
+                        <p>Programming and backend development.</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>Flask</h3>
+                        <p>Python web application development.</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>FastAPI</h3>
+                        <p>Python API development.</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>HTML &amp; CSS</h3>
+                        <p>Web structure and styling.</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>JavaScript</h3>
+                        <p>Frontend interactivity.</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>WordPress</h3>
+                        <p>Website development.</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>Canva</h3>
+                        <p>Graphic design and visual content.</p>
+                    </div>
+
+                    <div class="skill-card">
+                        <h3>Social Media Management</h3>
+                        <p>Social media content and management.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>My Projects</h2>
+                    <p>
+                        Some projects I have participated in and
+                        independently developed.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- CONTACT BOOK -->
+                    <article class="project-card">
+                        <span class="project-status">Group Project</span>
+
+                        <h3>Contact Book</h3>
+
+                        <p>
+                            A contact management application developed
+                            collaboratively as a group project.
+                        </p>
+
+                        <p class="project-role">
+                            <strong>My Role:</strong> Backend Developer
+                        </p>
+
+                        <div class="technologies">
+                            Python · Flask · HTML · CSS · JavaScript
+                        </div>
+
+                        <div class="project-actions">
+                            <a
+                                href="https://contact-book-1-lady.onrender.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-link"
+                            >
+                                Live Demo ↗
+                            </a>
+
+                            <a
+                                href="https://github.com/logossouabraham1-creator/Contact-Book"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-link"
+                            >
+                                GitHub ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- CROP DISEASE RECOGNITION -->
+                    <article class="project-card">
+                        <span class="project-status">Group Project</span>
+
+                        <h3>Crop Disease Recognition</h3>
+
+                        <p>
+                            A crop disease recognition application developed
+                            collaboratively to help users assess crop health
+                            using images of plant leaves.
+                        </p>
+
+                        <p class="project-role">
+                            <strong>My Role:</strong> Backend Developer
+                        </p>
+
+                        <div class="technologies">
+                            Python · FastAPI · HTML · CSS · JavaScript
+                        </div>
+
+                        <div class="project-actions">
+                            <a
+                                href="https://crop-disease-recognition.onrender.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-link"
+                            >
+                                Live Demo ↗
+                            </a>
+
+                            <a
+                                href="https://crop-disease-recognition.onrender.com/docs"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-link"
+                            >
+                                API Docs ↗
+                            </a>
+
+                            <a
+                                href="https://github.com/logossouabraham1-creator/Crop-disease-recognition"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-link"
+                            >
+                                GitHub ↗
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- WORDWORLD 3D -->
+                    <article class="project-card">
+                        <span class="project-status ongoing">In Progress</span>
+
+                        <h3>WordWorld 3D</h3>
+
+                        <p>
+                            An independently developed educational
+                            platform designed to help people explore
+                            knowledge through interactive 3D experiences.
+                        </p>
+
+                        <p class="project-role">
+                            <strong>My Role:</strong> Independent Developer
+                        </p>
+
+                        <div class="technologies">
+                            Python · FastAPI · HTML · CSS · JavaScript
+                        </div>
+
+                        <div class="project-actions">
+                            <a
+                                href="https://github.com/logossouabraham1-creator/WordWorld-3DAdvanced"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="project-link"
+                            >
+                                GitHub ↗
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFESSIONAL DEVELOPMENT -->
+        <section id="training" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Professional Development</h2>
+                    <p>My commitment to learning and improving my skills.</p>
+                </div>
+
+                <div class="training-card">
+                    <h3>Continuous Learning</h3>
+                    <p>
+                        I continuously develop my technical abilities
+                        through independent learning, practical
+                        programming exercises, and collaborative
+                        software development projects.
+
+                        My focus is on strengthening my Python
+                        programming, backend development, and
+                        web development skills.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Let's Connect</h2>
+                    <p>
+                        I am open to connecting with fellow developers,
+                        collaborating on projects, and exploring
+                        opportunities to grow professionally.
+                        Feel free to visit my GitHub profile.
+                    </p>
+                </div>
+
+                <div class="contact-links">
+                    <a
+                        href="https://github.com/logossouabraham1-creator"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Visit My GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            &copy; <span id="current-year">2026</span>
+            Logossou Abraham. All rights reserved.
+        </p>
+        <p>Built with HTML, CSS and JavaScript.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // MOBILE NAVIGATION
+        const menuToggle = document.getElementById("menu-toggle");
+        const navLinks = document.getElementById("nav-links");
+
+        menuToggle.addEventListener("click", function () {
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+        });
+
+        // CLOSE MENU AFTER CLICKING A LINK
+        const navigationLinks = navLinks.querySelectorAll("a");
+
+        navigationLinks.forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("active");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+                menuToggle.textContent = "☰";
+            });
+        });
+
+        // AUTOMATIC FOOTER YEAR
+        document.getElementById("current-year").textContent =
+            new Date().getFullYear();
+    </script>
+</body>
+</html>
